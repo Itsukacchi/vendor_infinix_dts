@@ -1,0 +1,72 @@
+android_app_import {
+    name: "DtsAudio",
+    owner: "infinix",
+    apk: "proprietary/product/app/DtsAudio/DtsAudio.apk",
+    presigned: true,
+    preprocessed: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "libdtsaudio",
+    owner: "infinix",
+    vendor: true,
+    compile_multilib: "both",
+    relative_install_path: "soundfx",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/vendor/lib64/soundfx/libdtsaudio.so"],
+        },
+        android_arm: {
+            srcs: ["proprietary/vendor/lib/soundfx/libdtsaudio.so"],
+        },
+    },
+    check_elf_files: false,
+    prefer: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libdts-eagle-shared",
+    owner: "infinix",
+    vendor: true,
+    compile_multilib: "both",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/vendor/lib64/libdts-eagle-shared.so"],
+        },
+        android_arm: {
+            srcs: ["proprietary/vendor/lib/libdts-eagle-shared.so"],
+        },
+    },
+    check_elf_files: false,
+    prefer: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libdtsdsec",
+    owner: "infinix",
+    vendor: true,
+    compile_multilib: "both",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/vendor/lib64/libdtsdsec.so"],
+        },
+        android_arm: {
+            srcs: ["proprietary/vendor/lib/libdtsdsec.so"],
+        },
+    },
+    check_elf_files: false,
+    prefer: true,
+}
